@@ -1,3 +1,4 @@
+
 #include<stdio.h>
 #include<unistd.h>
 #include<sys/mman.h>
@@ -61,13 +62,12 @@ void* myAlloc(size_t size){
 void myFree(void *ptr) {
   printf("myFree called\n");
   if (!ptr) return;
-  block_t *block = (block_t *)((char*)ptr - sizeof(block_t));
-  block->free = 1;
+  block_t *curr = (block_t *)((char*)ptr - sizeof(block_t));
+  curr->free = 1;
+
+  while(curr->next && curr->next->free){
+    curr->size = curr->size + sizeof(block_t) + curr->next->size;
+    curr->next = curr->next->next;
+  }
 }
 
-int main() {
-  int *a = myAlloc(sizeof(int));
-  printf("Writting into Heap chunk\n");
-  *a = 42;
-  myFree(a);
-}
