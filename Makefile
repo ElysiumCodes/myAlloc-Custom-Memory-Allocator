@@ -13,7 +13,7 @@ my_allocator.o: my_allocator.c my_allocator.h
 	$(CC) $(CFLAGS) -c my_allocator.c
 
 $(APP): main.o $(LIB)
-	$(CC) main.o -L. -lmylib -o $(APP)
+	$(CC) main.o -L. -lmy_allocator -o $(APP)
 
 main.o: main.c my_allocator.h
 	$(CC) $(CFLAGS) -c main.c
